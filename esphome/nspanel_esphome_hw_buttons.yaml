@@ -217,6 +217,12 @@ globals:
     restore_value: true
     initial_value: '${buttons_color_off}'
 
+  # Bitmask of buttons whose bar is flashing as label tap feedback (bit 0 = left, bit 1 = right)
+  - id: buttons_bar_flash_mask
+    type: uint8_t
+    restore_value: false
+    initial_value: '0'
+
   # Bitmask of the pages (by page id) where the buttons bars are drawn - home page by default
   - id: buttons_bars_pages
     type: uint64_t
@@ -529,21 +535,40 @@ script:
             }  // if (area.is_vertical())
           };
 
-          // Left button
-          if (button_mask & 1 and id(hardware_settings).button_left_enabled) {
-            const uint16_t button_bar_left_color = id(hardware_settings).button_left_state
+          // Left button (a flashing bar is drawn even when the bar is disabled,
+          // as it is the label tap feedback)
+          if (button_mask & 1 and (id(hardware_settings).button_left_enabled or (id(buttons_bar_flash_mask) & 1))) {
+            const uint16_t button_bar_left_color = (id(buttons_bar_flash_mask) & 1)
+                                                  ? Colors::RGB565_WHITE
+                                                  : (id(hardware_settings).button_left_state
                                                   ? id(buttons_color_on)
-                                                  : id(buttons_color_off);
+                                                  : id(buttons_color_off));
             draw_bar(bar_areas[0], button_bar_left_color);
           }
 
           // Right button
-          if (button_mask & 2 and id(hardware_settings).button_right_enabled) {
-            const uint16_t button_bar_right_color = id(hardware_settings).button_right_state
+          if (button_mask & 2 and (id(hardware_settings).button_right_enabled or (id(buttons_bar_flash_mask) & 2))) {
+            const uint16_t button_bar_right_color = (id(buttons_bar_flash_mask) & 2)
+                                                  ? Colors::RGB565_WHITE
+                                                  : (id(hardware_settings).button_right_state
                                                   ? id(buttons_color_on)
-                                                  : id(buttons_color_off);
+                                                  : id(buttons_color_off));
             draw_bar(bar_areas[1], button_bar_right_color);
           }
+
+  # Brief white flash of a button bar as touch feedback for a label tap
+  - id: flash_hardware_button_bar
+    mode: restart
+    parameters:
+      button_mask: uint8_t
+    then:
+      - lambda: |-
+          id(buttons_bar_flash_mask) = button_mask;
+          refresh_hardware_buttons_bars->execute(button_mask, true);
+      - delay: 300ms
+      - lambda: |-
+          id(buttons_bar_flash_mask) = 0;
+          refresh_hardware_buttons_bars->execute(button_mask, true);
 
   # Draws the hardware buttons labels directly on the screen (no Nextion components), as this
   # is drawn on top of the page, it must be called whenever the page is loaded
@@ -674,10 +699,12 @@ script:
       - lambda: |-
           if (params_count != 3 or params[0] != "home") return;
           if (params[2] == "hw_bt_left" and (${_hw_label_touch_mask} & 1)) {
+            flash_hardware_button_bar->execute(1);
             if (params[1] == "short_click") button_left_press_short->execute();
             if (params[1] == "long_click") button_left_press_long->execute();
           }
           if (params[2] == "hw_bt_right" and (${_hw_label_touch_mask} & 2)) {
+            flash_hardware_button_bar->execute(2);
             if (params[1] == "short_click") button_right_press_short->execute();
             if (params[1] == "long_click") button_right_press_long->execute();
           }
@@ -702,5 +729,6 @@ script:
           button_right_press_double->stop();
           button_right_release->stop();
           refresh_hardware_buttons_bars->stop();
+          flash_hardware_button_bar->stop();
           refresh_hardware_buttons_labels->stop();
 ...

@@ -993,7 +993,7 @@ substitutions:
   hw_button_right_label_touch: true  # Tapping the right label presses the right button
 ```
 
-With the option off (the default), the label area does not react to touch. The touch area covers the label and the bar below it on the home page. On the screensaver the labels stay display only, so the first tap there only wakes the panel.
+Tapping a label flashes its bar white briefly as touch feedback. With the option off (the default), the label area does not react to touch. The touch area covers the label and the bar below it on the home page. On the screensaver the labels stay display only, so the first tap there only wakes the panel.
 
 A label tap also runs the local button scripts (`button_left_press_short` and friends), so a button that switches its relay locally reacts to the label exactly like the physical button, including when Home Assistant is unreachable and the relay fallback applies.
 
