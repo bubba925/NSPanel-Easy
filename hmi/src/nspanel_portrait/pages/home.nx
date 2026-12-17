@@ -373,6 +373,13 @@ on hw_lbl_left.down:
     short_click_tm.en=0
     click_comp.txt="hw_bt_left"
     click_timer.en=1
+    lastclick.txt="home,label_down,hw_bt_left"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
   }
 
 on hw_lbl_left.up:
@@ -387,6 +394,13 @@ on hw_lbl_right.down:
     short_click_tm.en=0
     click_comp.txt="hw_bt_right"
     click_timer.en=1
+    lastclick.txt="home,label_down,hw_bt_right"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
   }
 
 on hw_lbl_right.up:

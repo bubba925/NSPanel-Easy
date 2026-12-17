@@ -556,7 +556,7 @@ script:
             draw_bar(bar_areas[1], button_bar_right_color);
           }
 
-  # Brief white flash of a button bar as touch feedback for a label tap
+  # Brief white flash of a button bar and label as touch feedback for a label tap
   - id: flash_hardware_button_bar
     mode: restart
     parameters:
@@ -565,10 +565,32 @@ script:
       - lambda: |-
           id(buttons_bar_flash_mask) = button_mask;
           refresh_hardware_buttons_bars->execute(button_mask, true);
+          refresh_hardware_buttons_labels->execute(false);
       - delay: 300ms
       - lambda: |-
           id(buttons_bar_flash_mask) = 0;
           refresh_hardware_buttons_bars->execute(button_mask, true);
+          refresh_hardware_buttons_labels->execute(false);
+
+  # Touch-down highlight of a label and its bar, held until the click flash
+  # clears it. The timeout is a guard for a touch that slides off the label
+  # and never becomes a click.
+  - id: highlight_hardware_button_label
+    mode: restart
+    parameters:
+      button_mask: uint8_t
+    then:
+      - lambda: |-
+          id(buttons_bar_flash_mask) = button_mask;
+          refresh_hardware_buttons_bars->execute(button_mask, true);
+          refresh_hardware_buttons_labels->execute(false);
+      - delay: 2s
+      - lambda: |-
+          if (id(buttons_bar_flash_mask) == button_mask) {
+            id(buttons_bar_flash_mask) = 0;
+            refresh_hardware_buttons_bars->execute(button_mask, true);
+            refresh_hardware_buttons_labels->execute(false);
+          }
 
   # Draws the hardware buttons labels directly on the screen (no Nextion components), as this
   # is drawn on top of the page, it must be called whenever the page is loaded
@@ -638,6 +660,10 @@ script:
             }  // if (right button depends on Home Assistant)
           }  // if (!api_server->is_connected_with_state_subscription())
 
+          // A touched label is drawn white as touch-down feedback
+          if (id(buttons_bar_flash_mask) & 1) color_left = Colors::RGB565_WHITE;
+          if (id(buttons_bar_flash_mask) & 2) color_right = Colors::RGB565_WHITE;
+
           static constexpr uint16_t LABEL_WIDTH = 120;
           static constexpr uint16_t LABEL_HEIGHT = 24;             // Fits the icon font and clears a previous icon
           static constexpr uint8_t LABEL_FONT_ID = 1;              // Text font (no icons)
@@ -698,6 +724,15 @@ script:
     then:
       - lambda: |-
           if (params_count != 3 or params[0] != "home") return;
+          if (params[1] == "label_down") {
+            if (params[2] == "hw_bt_left" and (${_hw_label_touch_mask} & 1)) {
+              highlight_hardware_button_label->execute(1);
+            }
+            if (params[2] == "hw_bt_right" and (${_hw_label_touch_mask} & 2)) {
+              highlight_hardware_button_label->execute(2);
+            }
+            return;
+          }
           if (params[2] == "hw_bt_left" and (${_hw_label_touch_mask} & 1)) {
             flash_hardware_button_bar->execute(1);
             if (params[1] == "short_click") button_left_press_short->execute();
@@ -730,5 +765,6 @@ script:
           button_right_release->stop();
           refresh_hardware_buttons_bars->stop();
           flash_hardware_button_bar->stop();
+          highlight_hardware_button_label->stop();
           refresh_hardware_buttons_labels->stop();
 ...
