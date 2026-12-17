@@ -663,6 +663,25 @@ script:
           labels_api_connected = connected;
           refresh_hardware_buttons_labels->execute(false);
 
+  # A label tap arrives as a display click on hw_bt_left/hw_bt_right and is
+  # forwarded to Home Assistant by event_from_display. Run the same local
+  # press scripts as the physical button, so a locally switched relay (or a
+  # user customization of those scripts) reacts to the label too. The
+  # Blueprint deliberately does not toggle the panel's own relay entity, as
+  # the local script is what switches it, so this does not double-toggle.
+  - id: !extend event_from_display
+    then:
+      - lambda: |-
+          if (params_count != 3 or params[0] != "home") return;
+          if (params[2] == "hw_bt_left" and (${_hw_label_touch_mask} & 1)) {
+            if (params[1] == "short_click") button_left_press_short->execute();
+            if (params[1] == "long_click") button_left_press_long->execute();
+          }
+          if (params[2] == "hw_bt_right" and (${_hw_label_touch_mask} & 2)) {
+            if (params[1] == "short_click") button_right_press_short->execute();
+            if (params[1] == "long_click") button_right_press_long->execute();
+          }
+
   - id: !extend boot_nextion
     then:
       - lambda: |-

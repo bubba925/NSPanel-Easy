@@ -995,8 +995,7 @@ substitutions:
 
 With the option off (the default), the label area does not react to touch. The touch area covers the label and the bar below it on the home page. On the screensaver the labels stay display only, so the first tap there only wakes the panel.
 
-> [!NOTE]
-> A label tap is reported to Home Assistant like a physical press, but the local button scripts (`button_left_press_short` and friends) do not run for it. A button that switches its relay locally therefore only reacts to the physical button.
+A label tap also runs the local button scripts (`button_left_press_short` and friends), so a button that switches its relay locally reacts to the label exactly like the physical button, including when Home Assistant is unreachable and the relay fallback applies.
 
 ### Expose Relay Fallback Switch
 
