@@ -78,6 +78,18 @@ on home.load:
     vis left_bt_text,0
     vis right_bt_text,0
   }
+  // Touchable label hotspots only exist when enabled (and labels are shown),
+  // so a disabled label area lets touches through as before
+  sys0=hw_lbl_touch%2
+  vis hw_lbl_left,sys0
+  sys0=hw_lbl_touch/2
+  sys0=sys0%2
+  vis hw_lbl_right,sys0
+  if(display_mode==3||display_mode==5)
+  {
+    vis hw_lbl_left,0
+    vis hw_lbl_right,0
+  }
   sendme
 
 on swipe.down:
@@ -353,3 +365,30 @@ on short_click_tm.timer:
     printh FF FF FF
     click_comp.txt=""
   }
+
+on hw_lbl_left.down:
+  sys0=hw_lbl_touch%2
+  if(sys0==1)
+  {
+    short_click_tm.en=0
+    click_comp.txt="hw_bt_left"
+    click_timer.en=1
+  }
+
+on hw_lbl_left.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on hw_lbl_right.down:
+  sys0=hw_lbl_touch/2
+  sys0=sys0%2
+  if(sys0==1)
+  {
+    short_click_tm.en=0
+    click_comp.txt="hw_bt_right"
+    click_timer.en=1
+  }
+
+on hw_lbl_right.up:
+  click_timer.en=0
+  short_click_tm.en=1

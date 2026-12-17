@@ -764,3 +764,21 @@ vscope = 1
 sta = 1
 txt = ""
 txt_maxl = 6
+
+[[component]]
+name = "hw_lbl_left"
+type = "hotspot"
+sendkey = 3
+x = 39
+y = 278
+w = 136
+h = 42
+
+[[component]]
+name = "hw_lbl_right"
+type = "hotspot"
+sendkey = 3
+x = 280
+y = 278
+w = 136
+h = 42

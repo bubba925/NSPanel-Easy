@@ -23,6 +23,7 @@ int chip_font=7
 int chips_screensaver=1
 int chips_buttons=0
 int chips_alarm=0
+int hw_lbl_touch=0  // Touchable hardware button labels bitmask: bit 0 = left, bit 1 = right (set by ESPHome)
 // Boot flag
 int display_ack=0
 int esphome=0 // 0 = ESPHome did not connect to the display since it started, 1 = connected

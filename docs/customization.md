@@ -981,6 +981,23 @@ single click, so no press is lost.
 Two presses in a row where one of them is released between `multi_click_press` and the hold threshold, in either
 order, are reported as two single clicks, which is what the panel does without the option as well.
 
+### Touchable hardware button labels
+
+The hardware button labels shown at the bottom of the home page can react to touch: tapping a label reports the same click as pressing the physical button below it, so the Blueprint action configured for that button runs. A short tap is a `short_click` and holding the label is a `long_click`, matching the physical button.
+
+This is opt-in, per button:
+
+```yaml
+substitutions:
+  hw_button_left_label_touch: true   # Tapping the left label presses the left button
+  hw_button_right_label_touch: true  # Tapping the right label presses the right button
+```
+
+With the option off (the default), the label area does not react to touch. The touch area covers the label and the bar below it on the home page. On the screensaver the labels stay display only, so the first tap there only wakes the panel.
+
+> [!NOTE]
+> A label tap is reported to Home Assistant like a physical press, but the local button scripts (`button_left_press_short` and friends) do not run for it. A button that switches its relay locally therefore only reacts to the physical button.
+
 ### Expose Relay Fallback Switch
 
 You can configure a local fallback relay to integrate with Home Assistant.

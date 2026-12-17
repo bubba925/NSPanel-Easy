@@ -22,6 +22,13 @@ substitutions:
   # wake-up move by the same amount, and a click followed quickly by a hold is reported as a hold.
   hw_button_left_double_click: false
   hw_button_right_double_click: false
+  # Touchable hardware button labels are opt-in, per button: set
+  # `hw_button_left_label_touch` or `hw_button_right_label_touch` to true and
+  # tapping that button's label on the home page reports the same click as
+  # pressing the physical button. With the option off (the default) the label
+  # area does not react to touch.
+  hw_button_left_label_touch: false
+  hw_button_right_label_touch: false
   # Double click: a press counts as one click while it lasts up to `multi_click_press`, and a second
   # press has to follow within `multi_click_gap`. The single click waits for that window before it is
   # dispatched, so both patterns end with the same `multi_click_gap`.
@@ -46,6 +53,9 @@ substitutions:
   _right_double_click: ${ (hw_button_right_double_click | string | lower) in ['true', 'yes', '1'] }
   # The double click is only reported when it is enabled for that button
   _left_double_click_cpp: ${ 'true' if _left_double_click else 'false' }
+  # Touchable labels bitmask for the display: bit 0 = left, bit 1 = right
+  _hw_label_touch_mask: ${ (1 if (hw_button_left_label_touch | string | lower) in ['true', 'yes', '1'] else 0)
+                           + (2 if (hw_button_right_label_touch | string | lower) in ['true', 'yes', '1'] else 0) }
   _right_double_click_cpp: ${ 'true' if _right_double_click else 'false' }
   # The single click waits for a possible second press only when the double click is enabled
   _short_click_timing:
@@ -652,6 +662,12 @@ script:
           if (connected == labels_api_connected) return;
           labels_api_connected = connected;
           refresh_hardware_buttons_labels->execute(false);
+
+  - id: !extend boot_nextion
+    then:
+      - lambda: |-
+          // Tell the display which hardware button labels react to touch
+          disp1->send_command_printf("hw_lbl_touch=%d", ${_hw_label_touch_mask});
 
   - id: !extend stop_all
     then:
