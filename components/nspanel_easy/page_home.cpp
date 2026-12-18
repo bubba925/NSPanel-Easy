@@ -396,7 +396,10 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
     nextion_display->set_component_font_color(target, color);
   }
 #if NSPANEL_EASY_HOME_BUTTON_LABELS
-  home_button_tile_mirror(idx, button.icon, color, icon_changed, color_changed);
+  // Always mirror, not only on change: a display restart or TFT upload
+  // clears the tile icon components while the shadows above still match,
+  // which would leave the tiles icon-less until the next state change.
+  home_button_tile_mirror(idx, button.icon, color, true, true);
 #endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
   if (!button.shown) {
     // A bound button is always visible. The blueprint used to send this with

@@ -95,6 +95,14 @@ macro theme_apply:
     fan.fanslider.pic=@pic(picture-0039)
     fan.fanslider.pic1=@pic(picture-0040)
   }
+  if(dark_neutral==1)
+  {
+    // Dark neutral theme: near-black background picture (portrait only).
+    // Every picc crop below then samples this picture, so text components
+    // stay clean; painting over the wave with fill does not survive the
+    // component redraw, and cropping any other picture garbles the text.
+    pic_background_main=136
+  }
   // set home page
   home.b[0].pic=pic_background_main
   // home time, date and temperatures

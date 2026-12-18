@@ -150,26 +150,29 @@ on home.load:
   vis icon06,sys2
   if(dark_neutral==1)
   {
-    // Dark neutral theme (RGB565): near-black background painted over the
-    // wave picture, solid component backgrounds so no wave patches show,
-    // dark gray tiles, near-white labels
-    fill 0,0,320,480,0
-    time.picc=1
-    date.picc=1
-    meridiem.picc=1
-    indr_temp.picc=1
-    indr_temp_icon.picc=1
-    outdoor_temp.picc=1
-    value01.picc=1
-    value01_icon.picc=1
-    value02.picc=1
-    value02_icon.picc=1
-    value03.picc=1
-    value03_icon.picc=1
-    wifi_icon.picc=1
-    bt_icon.picc=1
-    left_bt_text.picc=1
-    right_bt_text.picc=1
+    // Dark neutral theme: background picture 136 (near-black) for the page
+    // and every crop-background text component, dark gray tiles (RGB565
+    // 8517 = #26282c) with near-white labels. Tiles, labels and icons are
+    // solid-background (sta=1) at design time, so bco is what paints them.
+    b[0].pic=136
+    time.picc=136
+    date.picc=136
+    meridiem.picc=136
+    indr_temp.picc=136
+    indr_temp_icon.picc=136
+    outdoor_temp.picc=136
+    value01.picc=136
+    value01_icon.picc=136
+    value02.picc=136
+    value02_icon.picc=136
+    value03.picc=136
+    value03_icon.picc=136
+    value04.picc=136
+    value04_icon.picc=136
+    wifi_icon.picc=136
+    bt_icon.picc=136
+    left_bt_text.picc=136
+    right_bt_text.picc=136
     tile01.bco=8517
     tile02.bco=8517
     tile03.bco=8517
@@ -197,6 +200,28 @@ on home.load:
   }
   if(home_btn_lbl==1)
   {
+    // Tiles are solid dark gray in every theme, not only the dark one.
+    if(dark_neutral==0)
+    {
+      tile01.bco=8517
+      tile02.bco=8517
+      tile03.bco=8517
+      tile04.bco=8517
+      tile05.bco=8517
+      tile06.bco=8517
+      label01.bco=8517
+      label02.bco=8517
+      label03.bco=8517
+      label04.bco=8517
+      label05.bco=8517
+      label06.bco=8517
+      icon01.bco=8517
+      icon02.bco=8517
+      icon03.bco=8517
+      icon04.bco=8517
+      icon05.bco=8517
+      icon06.bco=8517
+    }
     // The stock icon row is replaced by the tiles; its icons live in icon01-06
     vis button01,0
     vis button02,0
