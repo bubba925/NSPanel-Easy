@@ -90,6 +90,66 @@ on home.load:
     vis hw_lbl_left,0
     vis hw_lbl_right,0
   }
+  // Labeled home custom buttons: tiles and labels follow each button's
+  // visibility bit (vis_home bits 7 to 12); the shortcuts the grid covers
+  // are hidden in this mode. With the feature off everything stays hidden.
+  sys0=vis_home/128
+  sys2=sys0%2
+  sys0=sys0/2
+  if(home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis tile01,sys2
+  vis label01,sys2
+  sys2=sys0%2
+  sys0=sys0/2
+  if(home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis tile02,sys2
+  vis label02,sys2
+  sys2=sys0%2
+  sys0=sys0/2
+  if(home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis tile03,sys2
+  vis label03,sys2
+  sys2=sys0%2
+  sys0=sys0/2
+  if(home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis tile04,sys2
+  vis label04,sys2
+  sys2=sys0%2
+  sys0=sys0/2
+  if(home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis tile05,sys2
+  vis label05,sys2
+  sys2=sys0%2
+  sys0=sys0/2
+  if(home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis tile06,sys2
+  vis label06,sys2
+  if(home_btn_lbl==1)
+  {
+    vis bt_qrcode,0
+    vis bt_entities,0
+    vis button07,0
+    vis value04,0
+    vis value04_icon,0
+  }
   sendme
 
 on swipe.down:
@@ -98,6 +158,8 @@ on swipe.down:
 
 on swipe.up:
   swipestore.en=0
+  if(swipe_off==0)
+  {
   // Touch has ended, x
   if(tch0==0)
   {
@@ -204,6 +266,8 @@ on swipe.up:
         page buttonpage04
       }
     }
+  }
+
   }
 
 on swipestore.timer:

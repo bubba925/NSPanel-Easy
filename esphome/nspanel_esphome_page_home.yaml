@@ -12,6 +12,11 @@ substitutions:
   ## Change only in your      ##
   ## local yaml substitutions ##
   home_page_simple: false  # Prototype (#339): use the simple home page (clock and big custom buttons) as home
+  home_button_labels: false  # Show the home custom buttons as labeled tiles (US portrait): icon plus the button title
+  disable_swipe: false  # Home page swipes do nothing, for panels with no other pages to swipe to
+  _home_button_labels: ${1 if (home_button_labels | string | lower) in ['true', 'yes', '1'] else 0}
+  _disable_swipe: ${1 if (disable_swipe | string | lower) in ['true', 'yes', '1'] else 0}
+  _home_portrait_model: ${DISPLAY_MODES.US.TEXT}
   TAG_PAGE_HOME: nspanel.page.home
   SUN_DEFAULT_LATITUDE: '0'
   SUN_DEFAULT_LONGITUDE: '0'
@@ -130,7 +135,8 @@ script:
       - lambda: |-
           if (page != "mem") return;
           if (component == "home_simple_names") {
-            // Names of the tiles of the simple home page (#339), wrapped on two lines as on the button pages
+            // Names of the tiles of the simple home page (#339), wrapped on two lines as on the button pages.
+            // The labeled home custom buttons reuse the same names as their tile labels.
             #if NSPANEL_EASY_HOME_PAGE_SIMPLE
             for (size_t i = 0; i < txt_list.size() and i < 6; ++i) {
               std::string name = txt_list[i];
@@ -140,6 +146,13 @@ script:
                                          wrapText(name, 14, ${LANG_BYTES_PER_CHAR}).c_str());
             }  // for (each tile)
             #endif  // NSPANEL_EASY_HOME_PAGE_SIMPLE
+            if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}") {
+              for (size_t i = 0; i < txt_list.size() and i < 6; ++i) {
+                std::string name = txt_list[i];
+                std::replace(name.begin(), name.end(), '"', static_cast<char>(39));
+                disp1->send_command_printf("home.label%02u.txt=\"%s\"", static_cast<unsigned>(i + 1), name.c_str());
+              }  // for (each labeled button)
+            }  // if (home_button_labels)
             return;
           }  // if (home_simple_names)
           if (component == "sun_coordinates") {
@@ -233,6 +246,24 @@ script:
           for (uint8_t i = 1; i <= 7; ++i) {
             disp1->send_command_printf("home.button%02d.font=%i", i, id(home_custom_buttons_font_id));
           }
+
+          // Labeled home custom buttons and swipe opt-outs (see docs/customization.md).
+          // The tile grid only exists on the portrait home page; on other models the
+          // label components do not exist and the commands below are skipped by the
+          // display model check in the HMI visibility code.
+          disp1->send_command_printf("home_btn_lbl=%d", ${_home_button_labels});
+          disp1->send_command_printf("swipe_off=%d", ${_disable_swipe});
+          if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}") {
+            // Move each icon into its tile (3 x 2 grid above the hardware labels)
+            static const uint16_t tile_x[6] = {38, 139, 240, 38, 139, 240};
+            static const uint16_t tile_y[6] = {336, 336, 336, 392, 392, 392};
+            for (uint8_t i = 1; i <= 6; ++i) {
+              disp1->send_command_printf("home.button%02d.x=%u", i, tile_x[i - 1]);
+              disp1->send_command_printf("home.button%02d.y=%u", i, tile_y[i - 1]);
+              disp1->send_command_printf("home.button%02d.sta=1", i);
+              disp1->send_command_printf("home.button%02d.bco=8452", i);  // Tile background #212421 in RGB565
+            }
+          }  // if (home_button_labels)
 
           // Other components icons size and color
           disp1->set_component_font(hmi::home::BT_ENTITIES.name, id(home_custom_buttons_font_id));

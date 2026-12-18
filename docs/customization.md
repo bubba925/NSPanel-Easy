@@ -997,6 +997,28 @@ Tapping a label flashes its bar white briefly as touch feedback. With the option
 
 A label tap also runs the local button scripts (`button_left_press_short` and friends), so a button that switches its relay locally reacts to the label exactly like the physical button, including when Home Assistant is unreachable and the relay fallback applies.
 
+### Labeled home custom buttons
+
+On the US portrait model, the home page custom buttons can be shown as labeled tiles instead of a row of bare icons: the first six buttons move into a 3 x 2 grid above the hardware button labels, each tile showing the icon and the button title from the Blueprint (the same title used on the detailed page, or the entity name when no title is set). Icon colors still follow the entity state.
+
+This is opt-in:
+
+```yaml
+substitutions:
+  home_button_labels: true  # Labeled tiles for the home custom buttons (US portrait)
+```
+
+Limitations: US portrait only; the seventh custom button and the QR code, entities and fourth home value shortcuts are hidden in this mode because the grid covers their area. Long titles are clipped to the tile width.
+
+### Disable home page swiping
+
+Panels that use no other pages can turn off swipe navigation on the home page, so a swipe there does nothing instead of looking for a button page. Button taps, hardware button labels and the screensaver wake-up tap are unaffected.
+
+```yaml
+substitutions:
+  disable_swipe: true  # Home page swipes do nothing
+```
+
 ### Expose Relay Fallback Switch
 
 You can configure a local fallback relay to integrate with Home Assistant.

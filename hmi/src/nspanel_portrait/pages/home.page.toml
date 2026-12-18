@@ -452,6 +452,192 @@ txt = ""
 txt_maxl = 3
 
 [[component]]
+name = "tile01"
+type = "text"
+sendkey = 3
+x = 9
+y = 334
+w = 100
+h = 52
+sta = 1
+bco = "#212421"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "label01"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 11
+y = 367
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#212421"
+pco = "#ffffff"
+xcen = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tile02"
+type = "text"
+sendkey = 3
+x = 110
+y = 334
+w = 100
+h = 52
+sta = 1
+bco = "#212421"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "label02"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 112
+y = 367
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#212421"
+pco = "#ffffff"
+xcen = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tile03"
+type = "text"
+sendkey = 3
+x = 211
+y = 334
+w = 100
+h = 52
+sta = 1
+bco = "#212421"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "label03"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 213
+y = 367
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#212421"
+pco = "#ffffff"
+xcen = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tile04"
+type = "text"
+sendkey = 3
+x = 9
+y = 390
+w = 100
+h = 52
+sta = 1
+bco = "#212421"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "label04"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 11
+y = 423
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#212421"
+pco = "#ffffff"
+xcen = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tile05"
+type = "text"
+sendkey = 3
+x = 110
+y = 390
+w = 100
+h = 52
+sta = 1
+bco = "#212421"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "label05"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 112
+y = 423
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#212421"
+pco = "#ffffff"
+xcen = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tile06"
+type = "text"
+sendkey = 3
+x = 211
+y = 390
+w = 100
+h = 52
+sta = 1
+bco = "#212421"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "label06"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 213
+y = 423
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#212421"
+pco = "#ffffff"
+xcen = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
 name = "bt_notific"
 type = "text"
 vscope = 1
