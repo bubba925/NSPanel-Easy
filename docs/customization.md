@@ -1019,6 +1019,19 @@ substitutions:
   disable_swipe: true  # Home page swipes do nothing
 ```
 
+### Dark neutral theme
+
+The home page can use a dark neutral look instead of the blue wave background: a near-black background, dark gray labeled tiles with near-white labels, and muted hardware button bars. It pairs with the labeled home custom buttons above. Clock, date and temperature text stay white.
+
+This is opt-in:
+
+```yaml
+substitutions:
+  dark_neutral_theme: true  # Dark neutral home theme
+```
+
+For amber on-icons and gray off-icons, also set these Blueprint inputs: `icon_color_fallback_on` to `[245, 176, 65]`, `icon_color_fallback_off` to `[110, 115, 122]`, `hw_buttons_bar_color_on` to `[245, 176, 65]` and `hw_buttons_bar_color_off` to `[70, 73, 78]`. With the option off (the default), the stock dark theme is unchanged.
+
 ### Expose Relay Fallback Switch
 
 You can configure a local fallback relay to integrate with Home Assistant.

@@ -26,6 +26,7 @@ int chips_alarm=0
 int hw_lbl_touch=0  // Touchable hardware button labels bitmask: bit 0 = left, bit 1 = right (set by ESPHome)
 int home_btn_lbl=0  // Labeled home custom buttons: 1 = show tiles with labels (set by ESPHome, portrait)
 int swipe_off=0  // Disable home page swipe navigation: 1 = swipes do nothing (set by ESPHome)
+int dark_neutral=0  // Dark neutral theme: 1 = near-black background and dark tiles (set by ESPHome)
 // Boot flag
 int display_ack=0
 int esphome=0 // 0 = ESPHome did not connect to the display since it started, 1 = connected

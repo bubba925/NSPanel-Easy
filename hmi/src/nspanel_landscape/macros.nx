@@ -121,19 +121,19 @@ macro theme_apply:
   home.value03_icon.picc=pic_background_main
   home.value04.picc=pic_background_main
   home.value04_icon.picc=pic_background_main
-  // home buttons
-  for(sys0=28;sys0<=31;sys0++)
-  {
-    home.b[sys0].picc=pic_background_main
-  }
-  for(sys0=35;sys0<=37;sys0++)
-  {
-    home.b[sys0].picc=pic_background_main
-  }
-  for(sys0=40;sys0<=43;sys0++)
-  {
-    home.b[sys0].picc=pic_background_main
-  }
+  // home buttons (named: component ids shifted when the labeled tiles were added)
+  home.button01.picc=pic_background_main
+  home.button02.picc=pic_background_main
+  home.button03.picc=pic_background_main
+  home.button04.picc=pic_background_main
+  home.button05.picc=pic_background_main
+  home.button06.picc=pic_background_main
+  home.button07.picc=pic_background_main
+  home.bt_notific.picc=pic_background_main
+  home.bt_qrcode.picc=pic_background_main
+  home.bt_entities.picc=pic_background_main
+  home.bt_utilities.picc=pic_background_main
+  home.bt_icon.picc=pic_background_main
 
 macro format_tenths:
   // Formats a value in tenths as text, with one decimal only when the step is not a whole number

@@ -14,8 +14,10 @@ substitutions:
   home_page_simple: false  # Prototype (#339): use the simple home page (clock and big custom buttons) as home
   home_button_labels: false  # Show the home custom buttons as labeled tiles (US portrait): icon plus the button title
   disable_swipe: false  # Home page swipes do nothing, for panels with no other pages to swipe to
+  dark_neutral_theme: false  # Dark neutral home theme: near-black background, dark tiles, amber on-icons
   _home_button_labels: ${1 if (home_button_labels | string | lower) in ['true', 'yes', '1'] else 0}
   _disable_swipe: ${1 if (disable_swipe | string | lower) in ['true', 'yes', '1'] else 0}
+  _dark_neutral_theme: ${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0}
   _home_portrait_model: ${DISPLAY_MODES.US.TEXT}
   TAG_PAGE_HOME: nspanel.page.home
   SUN_DEFAULT_LATITUDE: '0'
@@ -294,6 +296,7 @@ script:
           // display model check in the HMI visibility code.
           disp1->send_command_printf("home_btn_lbl=%d", ${_home_button_labels});
           disp1->send_command_printf("swipe_off=%d", ${_disable_swipe});
+          disp1->send_command_printf("dark_neutral=%d", ${_dark_neutral_theme});
           if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}") {
             // Nextion component positions are design-time only, so the tile icons
             // are their own components (home.icon01-06) mirroring button01-06;

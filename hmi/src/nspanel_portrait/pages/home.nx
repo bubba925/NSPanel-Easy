@@ -148,6 +148,53 @@ on home.load:
   vis tile06,sys2
   vis label06,sys2
   vis icon06,sys2
+  if(dark_neutral==1)
+  {
+    // Dark neutral theme (RGB565): near-black background painted over the
+    // wave picture, solid component backgrounds so no wave patches show,
+    // dark gray tiles, near-white labels
+    fill 0,0,320,480,0
+    time.picc=1
+    date.picc=1
+    meridiem.picc=1
+    indr_temp.picc=1
+    indr_temp_icon.picc=1
+    outdoor_temp.picc=1
+    value01.picc=1
+    value01_icon.picc=1
+    value02.picc=1
+    value02_icon.picc=1
+    value03.picc=1
+    value03_icon.picc=1
+    wifi_icon.picc=1
+    bt_icon.picc=1
+    left_bt_text.picc=1
+    right_bt_text.picc=1
+    tile01.bco=8517
+    tile02.bco=8517
+    tile03.bco=8517
+    tile04.bco=8517
+    tile05.bco=8517
+    tile06.bco=8517
+    label01.bco=8517
+    label02.bco=8517
+    label03.bco=8517
+    label04.bco=8517
+    label05.bco=8517
+    label06.bco=8517
+    label01.pco=63390
+    label02.pco=63390
+    label03.pco=63390
+    label04.pco=63390
+    label05.pco=63390
+    label06.pco=63390
+    icon01.bco=8517
+    icon02.bco=8517
+    icon03.bco=8517
+    icon04.bco=8517
+    icon05.bco=8517
+    icon06.bco=8517
+  }
   if(home_btn_lbl==1)
   {
     // The stock icon row is replaced by the tiles; its icons live in icon01-06
