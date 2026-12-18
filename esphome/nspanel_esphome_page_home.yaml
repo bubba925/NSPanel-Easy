@@ -28,6 +28,7 @@ esphome:
   build_flags:
     - -D NSPANEL_EASY_PAGE_HOME
     - -D NSPANEL_EASY_HOME_PAGE_SIMPLE=${1 if home_page_simple else 0}
+    - -D NSPANEL_EASY_HOME_BUTTON_LABELS=${_home_button_labels}
     - -D NSPANEL_EASY_USE_WEATHER
 
 globals:
@@ -97,6 +98,12 @@ script:
     then:
       - lambda: |-
           if (page == "home") {
+            // Labeled tiles: mirror a custom button colour onto its tile icon
+            if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}" and
+                component.size() == 8 and component.compare(0, 6, "button") == 0 and component[7] >= '1' and
+                component[7] <= '6' and component[6] == '0') {
+              disp1->send_command_printf("home.icon%c%c.pco=%" PRIu16, component[6], component[7], color);
+            }
             // The base script has already painted the component; all that is
             // needed here is the shadow the restore paths read back.
             if (component == "indr_temp") {
@@ -129,6 +136,22 @@ script:
             disp1->set_component_font_color(hmi::home::TIME.name, color);
             return;
           }
+
+  - id: !extend action_component_text
+    then:
+      - lambda: |-
+          // Labeled tiles: mirror a custom button text (its icon) onto its tile icon
+          if (!${_home_button_labels} or display_model->current_option() != "${_home_portrait_model}") return;
+          if (page != "home" or component.size() != 8 or component.compare(0, 6, "button") != 0 or
+              component[6] != '0' or component[7] < '1' or component[7] > '6') return;
+          std::string escaped = txt;
+          for (size_t pos = 0; (pos = escaped.find('\\', pos)) != std::string::npos; pos += 2) {
+            escaped.replace(pos, 1, "\\\\");
+          }
+          for (size_t pos = 0; (pos = escaped.find('"', pos)) != std::string::npos; pos += 2) {
+            escaped.replace(pos, 1, "\\\"");
+          }
+          disp1->send_command_printf("home.icon%c%c.txt=\"%s\"", component[6], component[7], escaped.c_str());
 
   - id: !extend action_component_text_list
     then:
@@ -189,6 +212,11 @@ script:
             for (int i = 1; i <= 7; ++i) {
               disp1->send_command_printf("home.button%02d.font=%" PRIu8, i, id(home_custom_buttons_font_id));
             }
+            if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}") {
+              for (int i = 1; i <= 6; ++i) {
+                disp1->send_command_printf("home.icon%02d.font=%" PRIu8, i, id(home_custom_buttons_font_id));
+              }
+            }
 
             disp1->set_component_font(hmi::home::BT_NOTIFIC.name, id(home_custom_buttons_font_id));
             disp1->set_component_font(hmi::home::BT_QRCODE.name, id(home_custom_buttons_font_id));
@@ -219,6 +247,19 @@ script:
   - id: !extend action_icon
     then:
       - lambda: |-
+          // Labeled tiles: mirror a custom button icon onto its tile icon
+          if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}") {
+            const NSPanelEasyNextionComponent tile_component = extractNextionComponent(component_id, page);
+            const std::string tile_id = tile_component.component_id;
+            if (strcmp(tile_component.page, "home") == 0 and tile_id.size() == 8 and
+                tile_id.compare(0, 6, "button") == 0 and tile_id[6] == '0' and tile_id[7] >= '1' and
+                tile_id[7] <= '6') {
+              disp1->send_command_printf("home.icon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
+              if (icon_color >= 0) {
+                disp1->send_command_printf("home.icon%c%c.pco=%i", tile_id[6], tile_id[7], icon_color);
+              }
+            }
+          }
           if (icon_color < 0) return;
           // A home value icon color set through the API is shadowed as well, so
           // home_values_paint() restores it instead of the Blueprint color
@@ -254,14 +295,11 @@ script:
           disp1->send_command_printf("home_btn_lbl=%d", ${_home_button_labels});
           disp1->send_command_printf("swipe_off=%d", ${_disable_swipe});
           if (${_home_button_labels} and display_model->current_option() == "${_home_portrait_model}") {
-            // Move each icon into its tile (3 x 2 grid above the hardware labels)
-            static const uint16_t tile_x[6] = {38, 139, 240, 38, 139, 240};
-            static const uint16_t tile_y[6] = {336, 336, 336, 392, 392, 392};
+            // Nextion component positions are design-time only, so the tile icons
+            // are their own components (home.icon01-06) mirroring button01-06;
+            // the stock icon row is hidden by the HMI home load event.
             for (uint8_t i = 1; i <= 6; ++i) {
-              disp1->send_command_printf("home.button%02d.x=%u", i, tile_x[i - 1]);
-              disp1->send_command_printf("home.button%02d.y=%u", i, tile_y[i - 1]);
-              disp1->send_command_printf("home.button%02d.sta=1", i);
-              disp1->send_command_printf("home.button%02d.bco=8452", i);  // Tile background #212421 in RGB565
+              disp1->send_command_printf("home.icon%02d.font=%i", i, id(home_custom_buttons_font_id));
             }
           }  // if (home_button_labels)
 

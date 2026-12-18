@@ -102,6 +102,7 @@ on home.load:
   }
   vis tile01,sys2
   vis label01,sys2
+  vis icon01,sys2
   sys2=sys0%2
   sys0=sys0/2
   if(home_btn_lbl==0)
@@ -110,6 +111,7 @@ on home.load:
   }
   vis tile02,sys2
   vis label02,sys2
+  vis icon02,sys2
   sys2=sys0%2
   sys0=sys0/2
   if(home_btn_lbl==0)
@@ -118,6 +120,7 @@ on home.load:
   }
   vis tile03,sys2
   vis label03,sys2
+  vis icon03,sys2
   sys2=sys0%2
   sys0=sys0/2
   if(home_btn_lbl==0)
@@ -126,6 +129,7 @@ on home.load:
   }
   vis tile04,sys2
   vis label04,sys2
+  vis icon04,sys2
   sys2=sys0%2
   sys0=sys0/2
   if(home_btn_lbl==0)
@@ -134,6 +138,7 @@ on home.load:
   }
   vis tile05,sys2
   vis label05,sys2
+  vis icon05,sys2
   sys2=sys0%2
   sys0=sys0/2
   if(home_btn_lbl==0)
@@ -142,8 +147,16 @@ on home.load:
   }
   vis tile06,sys2
   vis label06,sys2
+  vis icon06,sys2
   if(home_btn_lbl==1)
   {
+    // The stock icon row is replaced by the tiles; its icons live in icon01-06
+    vis button01,0
+    vis button02,0
+    vis button03,0
+    vis button04,0
+    vis button05,0
+    vis button06,0
     vis bt_qrcode,0
     vis bt_entities,0
     vis button07,0
@@ -406,6 +419,168 @@ on button06.down:
   click_timer.en=1
 
 on button06.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on tile01.down:
+  short_click_tm.en=0
+  click_comp.txt="button01"
+  click_timer.en=1
+
+on tile01.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on label01.down:
+  short_click_tm.en=0
+  click_comp.txt="button01"
+  click_timer.en=1
+
+on label01.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on icon01.down:
+  short_click_tm.en=0
+  click_comp.txt="button01"
+  click_timer.en=1
+
+on icon01.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on tile02.down:
+  short_click_tm.en=0
+  click_comp.txt="button02"
+  click_timer.en=1
+
+on tile02.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on label02.down:
+  short_click_tm.en=0
+  click_comp.txt="button02"
+  click_timer.en=1
+
+on label02.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on icon02.down:
+  short_click_tm.en=0
+  click_comp.txt="button02"
+  click_timer.en=1
+
+on icon02.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on tile03.down:
+  short_click_tm.en=0
+  click_comp.txt="button03"
+  click_timer.en=1
+
+on tile03.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on label03.down:
+  short_click_tm.en=0
+  click_comp.txt="button03"
+  click_timer.en=1
+
+on label03.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on icon03.down:
+  short_click_tm.en=0
+  click_comp.txt="button03"
+  click_timer.en=1
+
+on icon03.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on tile04.down:
+  short_click_tm.en=0
+  click_comp.txt="button04"
+  click_timer.en=1
+
+on tile04.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on label04.down:
+  short_click_tm.en=0
+  click_comp.txt="button04"
+  click_timer.en=1
+
+on label04.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on icon04.down:
+  short_click_tm.en=0
+  click_comp.txt="button04"
+  click_timer.en=1
+
+on icon04.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on tile05.down:
+  short_click_tm.en=0
+  click_comp.txt="button05"
+  click_timer.en=1
+
+on tile05.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on label05.down:
+  short_click_tm.en=0
+  click_comp.txt="button05"
+  click_timer.en=1
+
+on label05.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on icon05.down:
+  short_click_tm.en=0
+  click_comp.txt="button05"
+  click_timer.en=1
+
+on icon05.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on tile06.down:
+  short_click_tm.en=0
+  click_comp.txt="button06"
+  click_timer.en=1
+
+on tile06.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on label06.down:
+  short_click_tm.en=0
+  click_comp.txt="button06"
+  click_timer.en=1
+
+on label06.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on icon06.down:
+  short_click_tm.en=0
+  click_comp.txt="button06"
+  click_timer.en=1
+
+on icon06.up:
   click_timer.en=0
   short_click_tm.en=1
 

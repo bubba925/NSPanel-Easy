@@ -248,6 +248,26 @@ static void home_button_target(uint8_t idx, char *out, size_t size) {
   snprintf(out, size, "home.button%02" PRIu8, static_cast<uint8_t>(idx + 1));
 }
 
+#if NSPANEL_EASY_HOME_BUTTON_LABELS
+/// @brief Whether the labeled tile grid replaces the stock icon row (portrait only).
+static bool home_button_tiles_active(uint8_t idx) { return idx < 6 && display_portrait; }
+
+/// @brief Mirror a custom button icon and colour onto its labeled tile icon.
+static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t color, bool write_icon, bool write_color) {
+  if (!home_button_tiles_active(idx)) {
+    return;
+  }
+  char target[12];  // "home.iconNN" + null terminator
+  snprintf(target, sizeof(target), "home.icon%02" PRIu8, static_cast<uint8_t>(idx + 1));
+  if (write_icon) {
+    nextion_display->set_component_text(target, icon);
+  }
+  if (write_color) {
+    nextion_display->set_component_font_color(target, color);
+  }
+}
+#endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
+
 /**
  * @brief Show or hide a home custom button, on the live page as well.
  *
@@ -260,6 +280,19 @@ static void home_button_target(uint8_t idx, char *out, size_t size) {
 static void home_button_visibility(const char *component, bool visible) {
   if (home_vis_set(component, visible) && is_home_page()) {
     nextion_display->set_component_visibility(component, visible);
+#if NSPANEL_EASY_HOME_BUTTON_LABELS
+    // The tile, label and tile icon follow the button; the stock icon row
+    // stays hidden while the labeled grid is active.
+    const uint8_t idx = parse_home_button_index(component);
+    if (home_button_tiles_active(idx)) {
+      char target[12];  // "home.tileNN" and friends + null terminator
+      for (const char *kind : {"tile", "label", "icon"}) {
+        snprintf(target, sizeof(target), "%s%02" PRIu8, kind, static_cast<uint8_t>(idx + 1));
+        nextion_display->set_component_visibility(target, visible);
+      }
+      nextion_display->set_component_visibility(component, false);
+    }
+#endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
   }  // if (changed && is_home_page())
 }
 
@@ -362,6 +395,9 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
   if (color_changed) {
     nextion_display->set_component_font_color(target, color);
   }
+#if NSPANEL_EASY_HOME_BUTTON_LABELS
+  home_button_tile_mirror(idx, button.icon, color, icon_changed, color_changed);
+#endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
   if (!button.shown) {
     // A bound button is always visible. The blueprint used to send this with
     // every icon push; nothing else sets it now.
@@ -866,6 +902,9 @@ void home_button_repaint() {
     home_button_target(idx, target, sizeof(target));
     nextion_display->set_component_text(target, button.icon);
     nextion_display->set_component_font_color(target, button.color);
+#if NSPANEL_EASY_HOME_BUTTON_LABELS
+    home_button_tile_mirror(idx, button.icon, button.color, true, true);
+#endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
     // `shown` is deliberately left alone: this repaints text and color only,
     // while visibility is restored separately by home_vis_resend() from the
     // mask. A bound button can now be hidden (UnavailableBehavior::HIDE), and

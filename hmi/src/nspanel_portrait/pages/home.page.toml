@@ -638,6 +638,108 @@ txt = ""
 txt_maxl = 20
 
 [[component]]
+name = "icon01"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 38
+y = 336
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#212421"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "icon02"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 139
+y = 336
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#212421"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "icon03"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 240
+y = 336
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#212421"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "icon04"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 38
+y = 392
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#212421"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "icon05"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 139
+y = 392
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#212421"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "icon06"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 240
+y = 392
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#212421"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
 name = "bt_notific"
 type = "text"
 vscope = 1
