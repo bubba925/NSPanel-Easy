@@ -387,6 +387,11 @@ script:
       - lambda: |-
           if (!is_home_page()) return;
           home_vis_apply_pending();
+          #ifdef NSPANEL_EASY_SUBSCRIBE
+          // Tile icons are redrawn over by the tile background on page
+          // load; repaint them from the shadows on every home entry.
+          if (${_home_button_labels}) home_button_repaint();
+          #endif  // NSPANEL_EASY_SUBSCRIBE
           page_home->execute();
 
   - id: page_home

@@ -142,6 +142,18 @@ macro theme_apply:
   home.bt_entities.picc=pic_background_main
   home.bt_utilities.picc=pic_background_main
   home.bt_icon.picc=pic_background_main
+  // chips row: without this the chips crop the stock background and show
+  // as a dark bar across the top in the dark neutral theme
+  home.chip_relay1.picc=pic_background_main
+  home.chip_relay2.picc=pic_background_main
+  home.chip_climate.picc=pic_background_main
+  home.chip01.picc=pic_background_main
+  home.chip02.picc=pic_background_main
+  home.chip03.picc=pic_background_main
+  home.chip04.picc=pic_background_main
+  home.chip05.picc=pic_background_main
+  home.chip06.picc=pic_background_main
+  home.chip07.picc=pic_background_main
 
 macro format_tenths:
   // Formats a value in tenths as text, with one decimal only when the step is not a whole number

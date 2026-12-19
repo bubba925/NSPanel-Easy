@@ -171,6 +171,16 @@ on home.load:
     value04_icon.picc=136
     wifi_icon.picc=136
     bt_icon.picc=136
+    chip_relay1.picc=136
+    chip_relay2.picc=136
+    chip_climate.picc=136
+    chip01.picc=136
+    chip02.picc=136
+    chip03.picc=136
+    chip04.picc=136
+    chip05.picc=136
+    chip06.picc=136
+    chip07.picc=136
     left_bt_text.picc=136
     right_bt_text.picc=136
     tile01.bco=8517
@@ -234,6 +244,28 @@ on home.load:
     vis button07,0
     vis value04,0
     vis value04_icon,0
+    // Tile icons copy the stock buttons on every load: mirror writes from
+    // ESPHome can land before the tiles exist or while another page shows,
+    // and a tile redraw paints over its icon. The stock buttons are global
+    // components, so their text, colour and font survive page changes.
+    icon01.txt=button01.txt
+    icon01.pco=button01.pco
+    icon01.font=button01.font
+    icon02.txt=button02.txt
+    icon02.pco=button02.pco
+    icon02.font=button02.font
+    icon03.txt=button03.txt
+    icon03.pco=button03.pco
+    icon03.font=button03.font
+    icon04.txt=button04.txt
+    icon04.pco=button04.pco
+    icon04.font=button04.font
+    icon05.txt=button05.txt
+    icon05.pco=button05.pco
+    icon05.font=button05.font
+    icon06.txt=button06.txt
+    icon06.pco=button06.pco
+    icon06.font=button06.font
   }
   sendme
 
