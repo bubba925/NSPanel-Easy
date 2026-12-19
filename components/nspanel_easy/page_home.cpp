@@ -322,9 +322,24 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
     return;
   }  // if (api_stale)
 
-  // Nothing to draw until a binding push has supplied appearance. Appearance is
-  // not persisted, so a button stays as the blueprint last left it until then.
+  // Appearance is not persisted, and an icon given by name stays pending until
+  // the icon-name list settles. The icon cannot be drawn yet in that window,
+  // but the state colour can: colour-only updates must not be dropped, or the
+  // button (and its labeled tile icon) keeps the colour the blueprint last
+  // pushed while the entity toggles underneath it.
   if (!rt.has_appearance) {
+    const bool active = (rt.last_state == SUB_STATE_ON);
+    const uint16_t color = active ? rt.color_on : rt.color_off;
+    if (color == 0 && rt.color_on == 0 && rt.color_off == 0) {
+      return;  // No binding push yet, so no colours to apply either
+    }
+    button.color = color;
+    char target[14];  // "home.buttonNN" + null terminator
+    home_button_target(idx, target, sizeof(target));
+    nextion_display->set_component_font_color(target, color);
+#if NSPANEL_EASY_HOME_BUTTON_LABELS
+    home_button_tile_mirror(idx, button.icon, color, button.icon[0] != '\0', true);
+#endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
     return;
   }
 
@@ -356,7 +371,16 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
     }
   }
   if (icon[0] == '\0') {
+    // No icon to draw, but the state colour still applies to whatever glyph
+    // is already on the button and its tile icon.
     ESP_LOGW(TAG, "%s has no icon", binding.component);
+    button.color = color;
+    char target[14];  // "home.buttonNN" + null terminator
+    home_button_target(idx, target, sizeof(target));
+    nextion_display->set_component_font_color(target, color);
+#if NSPANEL_EASY_HOME_BUTTON_LABELS
+    home_button_tile_mirror(idx, button.icon, color, button.icon[0] != '\0', true);
+#endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
     return;
   }
 
@@ -374,27 +398,22 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
     return;
   }
 
-  const bool icon_changed = (strcmp(button.icon, icon) != 0);
-  if (icon_changed) {
-    memcpy(button.icon, icon, icon_len + 1);  // Length checked above, so the null terminator fits
-  }
+  memcpy(button.icon, icon, icon_len + 1);  // Length checked above, so the null terminator fits
 
-  const bool color_changed = (button.color != color);
   button.color = color;
 
   ESP_LOGV(TAG, "%s: icon='%s' color=%" PRIu16 " appearance=%s", binding.component, icon, color,
            YESNO(rt.has_appearance));
 
   // Scoped writes persist in display RAM and reach the live component when home
-  // is showing, so no repaint on page entry is needed.
+  // is showing, so no repaint on page entry is needed. Written unconditionally,
+  // like the tile mirror below: the shadows can match while the display holds
+  // something else (blueprint push, TFT upload, page-load copy), and a skipped
+  // write would leave the stale colour on screen until the next state change.
   char target[14];  // "home.buttonNN" + null terminator
   home_button_target(idx, target, sizeof(target));
-  if (icon_changed) {
-    nextion_display->set_component_text(target, button.icon);
-  }
-  if (color_changed) {
-    nextion_display->set_component_font_color(target, color);
-  }
+  nextion_display->set_component_text(target, button.icon);
+  nextion_display->set_component_font_color(target, color);
 #if NSPANEL_EASY_HOME_BUTTON_LABELS
   // Always mirror, not only on change: a display restart or TFT upload
   // clears the tile icon components while the shadows above still match,
