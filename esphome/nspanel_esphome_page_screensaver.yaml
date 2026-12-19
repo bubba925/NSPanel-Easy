@@ -99,7 +99,8 @@ script:
       - lambda: |-
           if (page != "mem") return;
           if (component == "screensaver_display_time") {
-            const bool temp_display_time = (val > 0);
+            // Dark neutral theme: the screensaver always shows the time (and temperature below)
+            const bool temp_display_time = (val > 0) or ${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0};
             if (id(screensaver_display_time) != temp_display_time) {
               id(screensaver_display_time) = temp_display_time;
               if (id(screensaver_display_time)) refresh_datetime->execute();
@@ -169,6 +170,7 @@ script:
           if (system_flags.display_start_hold) return;
           page_screensaver_apply_settings->execute();
           if (id(screensaver_display_time)) refresh_datetime->execute();
+          screensaver_temp_update->execute();
           brightness_current = int(display_sleep_brightness->state);
           brightness_dim_hold = false;  // The next wake-up decides on its own brightness
           brightness_auto_hold = false;
@@ -224,4 +226,33 @@ script:
       - lambda: |-
           if (current_page_id != get_page_id("screensaver")) return;
           disp1->send_command("dim=brightness_sleep");
+
+  # Dark neutral theme: panel temperature under the screensaver clock. The component
+  # exists in both TFTs and stays empty with the theme off (stock blank screensaver).
+  - id: screensaver_temp_update
+    mode: single
+    then:
+      - lambda: |-
+          if (!${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0}) return;
+          if (current_page_id != get_page_id("screensaver")) return;
+          if (system_flags.tft_upload_active) return;
+          if (isnan(temp_nspanel->state)) return;
+          static char buffer[15];
+          #if NSPANEL_EASY_HW_TEMPERATURE_IS_FAHRENHEIT
+          snprintf(buffer, sizeof(buffer), "%.0f%s${temp_units}", celsius_to_fahrenheit(temp_nspanel->state),
+                   id(units_separator).c_str());
+          #else
+          snprintf(buffer, sizeof(buffer), "%.1f%s${temp_units}", temp_nspanel->state,
+                   id(units_separator).c_str());
+          #endif
+          disp1->set_component_text("temp",
+                                    adjustDecimalSeparator(buffer, id(mui_decimal_separator)[0]).c_str());
+          // Labels/bars are xstr/fill drawings: repaint them over the refreshed page
+          refresh_hardware_buttons_labels->execute(false);
+          refresh_hardware_buttons_bars->execute(3, true);
+
+interval:
+  - interval: 1min
+    then:
+      - script.execute: screensaver_temp_update
 ...

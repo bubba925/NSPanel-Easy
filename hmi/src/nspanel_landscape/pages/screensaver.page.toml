@@ -229,3 +229,16 @@ bco = "#000000"
 pco = "#424142"
 txt = ""
 txt_maxl = 30
+
+[[component]]
+name = "temp"
+type = "text"
+x = 0
+y = 232
+w = 480
+h = 40
+font = "font-04"
+bco = "#000000"
+pco = "#424142"
+txt = ""
+txt_maxl = 20

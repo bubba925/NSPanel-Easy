@@ -91,6 +91,9 @@ on time_minute.up:
 on time_meridiem.up:
   page wakeup_page_id
 
+on temp.up:
+  page wakeup_page_id
+
 on apply_settings.timer:
   apply_settings.en=0
   dim=brightness_sleep
@@ -143,6 +146,14 @@ on apply_settings.timer:
   if(time_meridiem.pco!=screensaver_pco)
   {
     time_meridiem.pco=screensaver_pco
+  }
+  if(temp.bco!=screensaver_bco)
+  {
+    temp.bco=screensaver_bco
+  }
+  if(temp.pco!=screensaver_pco)
+  {
+    temp.pco=screensaver_pco
   }
 
 on chip_relay1.up:
