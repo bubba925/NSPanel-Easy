@@ -106,6 +106,55 @@ on screensaver.load:
   sicon06.txt=home.icon06.txt
   sicon06.font=home.icon06.font
   slabel06.txt=home.label06.txt
+  // Dark screensaver mimics the home layout: clock, date, weather,
+  // indoor temp, humidity and outdoor temp at their home positions,
+  // copied from the global home components. Giant stacked time and
+  // the old temp line stay hidden in this mode.
+  if(dark_neutral==1&&home_btn_lbl==1)
+  {
+    vis text,0
+    vis time_hour,0
+    vis time_minute,0
+    vis time_meridiem,0
+    vis temp,0
+    vis stime,1
+    stime.pco=home.time.pco
+    stime.txt=home.time.txt
+    vis smeridiem,1
+    smeridiem.pco=home.meridiem.pco
+    smeridiem.txt=home.meridiem.txt
+    vis sdate,1
+    sdate.pco=home.date.pco
+    sdate.txt=home.date.txt
+    vis sweather,1
+    sweather.pic=home.weather.pic
+    vis sindr_icon,1
+    sindr_icon.pco=home.indr_temp_icon.pco
+    sindr_icon.txt=home.indr_temp_icon.txt
+    vis sindr_temp,1
+    sindr_temp.pco=home.indr_temp.pco
+    sindr_temp.txt=home.indr_temp.txt
+    vis svalue01_icon,1
+    svalue01_icon.pco=home.value01_icon.pco
+    svalue01_icon.txt=home.value01_icon.txt
+    vis svalue01,1
+    svalue01.pco=home.value01.pco
+    svalue01.txt=home.value01.txt
+    vis soutdoor_temp,1
+    soutdoor_temp.pco=home.outdoor_temp.pco
+    soutdoor_temp.txt=home.outdoor_temp.txt
+  }else
+  {
+    vis stime,0
+    vis smeridiem,0
+    vis sdate,0
+    vis sweather,0
+    vis sindr_icon,0
+    vis sindr_temp,0
+    vis svalue01_icon,0
+    vis svalue01,0
+    vis soutdoor_temp,0
+  }
   sendme
 
 on screensaver.up:
@@ -321,4 +370,31 @@ on slabel06.up:
   page wakeup_page_id
 
 on sicon06.up:
+  page wakeup_page_id
+
+on stime.up:
+  page wakeup_page_id
+
+on smeridiem.up:
+  page wakeup_page_id
+
+on sdate.up:
+  page wakeup_page_id
+
+on sweather.up:
+  page wakeup_page_id
+
+on sindr_icon.up:
+  page wakeup_page_id
+
+on sindr_temp.up:
+  page wakeup_page_id
+
+on svalue01_icon.up:
+  page wakeup_page_id
+
+on svalue01.up:
+  page wakeup_page_id
+
+on soutdoor_temp.up:
   page wakeup_page_id

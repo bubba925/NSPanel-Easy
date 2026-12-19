@@ -475,6 +475,7 @@ void home_weather_resolve() {
   ESP_LOGD(TAG, "Update weather pic: %" PRIu16 " (condition %" PRIu8 ", sun up: %s, stale: %s)", pic,
            weather_condition_index, YESNO(sun_info.is_up), YESNO(api_stale));
   nextion_display->set_component_pic(hmi::home::WEATHER.name, static_cast<uint8_t>(pic));
+  nextion_display->set_component_pic("screensaver.sweather", static_cast<uint8_t>(pic));
 }
 
 /**
@@ -567,6 +568,7 @@ static void home_indoor_temp_render(const char *state) {
   indoor_temp_text[sizeof(indoor_temp_text) - 1] = '\0';
 
   nextion_display->set_component_text(hmi::home::INDR_TEMP.name, indoor_temp_text);
+  nextion_display->set_component_text("screensaver.sindr_temp", indoor_temp_text);
 }
 
 /**
@@ -589,6 +591,7 @@ static void home_outdoor_temp_render(const char *state) {
       strncpy(outdoor_temp_text, text, sizeof(outdoor_temp_text) - 1);
       outdoor_temp_text[sizeof(outdoor_temp_text) - 1] = '\0';
       nextion_display->set_component_text(hmi::home::OUTDOOR_TEMP.name, outdoor_temp_text);
+      nextion_display->set_component_text("screensaver.soutdoor_temp", outdoor_temp_text);
     }
   } else {
     outdoor_temp_text[0] = '\0';
@@ -780,6 +783,7 @@ static void home_value_draw(uint8_t idx) {
     memcpy(value.text, text, sizeof(value.text));
     // Scoped name: it persists in display RAM and reaches the live component when home is showing
     nextion_display->set_component_text(HOME_VALUE_TARGETS[idx * 2].target, value.text);
+    if (idx == 0) nextion_display->set_component_text("screensaver.svalue01", value.text);
   }  // if (text changed)
   home_value_visibility(idx, true);
 }
@@ -964,9 +968,11 @@ void home_button_repaint() {
   // display lost everything drawn on it.
   if (indoor_temp_bound && indoor_temp_valid && indoor_temp_text[0] != '\0') {
     nextion_display->set_component_text(hmi::home::INDR_TEMP.name, indoor_temp_text);
+  nextion_display->set_component_text("screensaver.sindr_temp", indoor_temp_text);
   }
   if (outdoor_temp_shown == Visibility::SHOWN && outdoor_temp_text[0] != '\0') {
     nextion_display->set_component_text(hmi::home::OUTDOOR_TEMP.name, outdoor_temp_text);
+      nextion_display->set_component_text("screensaver.soutdoor_temp", outdoor_temp_text);
   }
 
   // And the values drawn from subscriptions, with their icons

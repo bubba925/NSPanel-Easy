@@ -156,6 +156,21 @@ script:
           // Date
           render_date->execute("home.date", static_cast<uint32_t>(now.timestamp));
 
+          // Dark screensaver mimics home: same clock/date at home positions
+          if (${_dark_neutral_theme} && current_page_id == get_page_id("screensaver") &&
+              !system_flags.display_start_hold) {
+            disp1->hide_component("text");
+            disp1->hide_component("time_hour");
+            disp1->hide_component("time_minute");
+            disp1->hide_component("time_meridiem");
+            disp1->set_component_text("screensaver.stime", now.strftime(time_format_str).c_str());
+            disp1->show_component("screensaver.stime");
+            disp1->set_component_text("screensaver.smeridiem", has_meridiem ? meridiem_text : " ");
+            disp1->show_component("screensaver.smeridiem");
+            render_date->execute("screensaver.sdate", static_cast<uint32_t>(now.timestamp));
+            disp1->show_component("screensaver.sdate");
+          }  // if dark screensaver
+
   - id: render_date
     mode: restart
     parameters:

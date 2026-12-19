@@ -33,7 +33,7 @@ font = "font-06"
 bco = "#000000"
 pco = "#424142"
 txt = ""
-txt_maxl = 1000
+txt_maxl = 64
 isbr = 1
 
 [[component]]
@@ -440,3 +440,138 @@ pco = "#cecfce"
 xcen = 1
 txt = ""
 txt_maxl = 3
+
+# Dark screensaver mirrors the home layout: same positions as home
+# time/date/weather/indoor/humidity/outdoor, icon+label tiles below.
+[[component]]
+name = "stime"
+type = "text"
+x = 100
+y = 50
+w = 171
+h = 62
+sta = 0
+font = "font-06"
+bco = "#000000"
+picc = "picture-0136"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "smeridiem"
+type = "text"
+x = 274
+y = 96
+w = 40
+h = 20
+sta = 0
+font = "font-02"
+bco = "#000000"
+picc = "picture-0136"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "sdate"
+type = "text"
+x = 0
+y = 117
+w = 271
+h = 30
+sta = 0
+font = "font-03"
+bco = "#000000"
+picc = "picture-0136"
+pco = "#ffffff"
+xcen = 2
+ycen = 2
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "sweather"
+type = "picture"
+x = 20
+y = 154
+w = 100
+h = 100
+pic = "picture-0001"
+
+[[component]]
+name = "sindr_icon"
+type = "text"
+x = 156
+y = 157
+w = 35
+h = 40
+sta = 0
+font = "font-08"
+picc = "picture-0136"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "sindr_temp"
+type = "text"
+x = 191
+y = 157
+w = 117
+h = 40
+sta = 0
+font = "font-04"
+picc = "picture-0136"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "svalue01_icon"
+type = "text"
+x = 161
+y = 201
+w = 25
+h = 25
+sta = 0
+font = "SarasaGothicSC-Regular"
+picc = "picture-0136"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "svalue01"
+type = "text"
+x = 188
+y = 201
+w = 131
+h = 25
+sta = 0
+font = "font-03"
+picc = "picture-0136"
+pco = "#cecfce"
+xcen = 0
+ycen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "soutdoor_temp"
+type = "text"
+x = 15
+y = 256
+w = 145
+h = 65
+sta = 0
+font = "font-04"
+bco = "#000000"
+picc = "picture-0136"
+pco = "#ffffff"
+xcen = 0
+ycen = 0
+txt = ""
+txt_maxl = 8
