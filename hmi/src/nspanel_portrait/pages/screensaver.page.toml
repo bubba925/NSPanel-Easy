@@ -242,3 +242,201 @@ bco = "#000000"
 pco = "#424142"
 txt = ""
 txt_maxl = 20
+
+[[component]]
+name = "slabel01"
+type = "text"
+sendkey = 3
+x = 11
+y = 276
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#000000"
+pco = "#9aa0a6"
+xcen = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "sicon01"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 38
+y = 246
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#000000"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "slabel02"
+type = "text"
+sendkey = 3
+x = 112
+y = 276
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#000000"
+pco = "#9aa0a6"
+xcen = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "sicon02"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 139
+y = 246
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#000000"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "slabel03"
+type = "text"
+sendkey = 3
+x = 213
+y = 276
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#000000"
+pco = "#9aa0a6"
+xcen = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "sicon03"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 240
+y = 246
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#000000"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "slabel04"
+type = "text"
+sendkey = 3
+x = 11
+y = 330
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#000000"
+pco = "#9aa0a6"
+xcen = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "sicon04"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 38
+y = 300
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#000000"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "slabel05"
+type = "text"
+sendkey = 3
+x = 112
+y = 330
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#000000"
+pco = "#9aa0a6"
+xcen = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "sicon05"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 139
+y = 300
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#000000"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "slabel06"
+type = "text"
+sendkey = 3
+x = 213
+y = 330
+w = 96
+h = 17
+sta = 1
+font = "font-00"
+bco = "#000000"
+pco = "#9aa0a6"
+xcen = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "sicon06"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 240
+y = 300
+w = 42
+h = 32
+sta = 1
+font = "font-08"
+bco = "#000000"
+pco = "#cecfce"
+xcen = 1
+txt = ""
+txt_maxl = 3

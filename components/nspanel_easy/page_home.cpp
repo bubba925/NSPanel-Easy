@@ -275,6 +275,18 @@ static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t colo
   // Force a repaint: pco/txt writes to a sta=1 text component do not always
   // redraw on this display, leaving the page-load colour on screen.
   nextion_display->send_command_printf("ref %s", target);
+  // The dark screensaver shows display-only copies of the tiles (hidden
+  // unless the theme and labeled buttons are on), so a state change while
+  // sleeping recolours the sleeping icon too. The components are global,
+  // so the scoped writes land whether or not the screensaver is showing.
+  char stile[18];  // "screensaver.siconNN" + null terminator
+  snprintf(stile, sizeof(stile), "screensaver.sicon%02" PRIu8, static_cast<uint8_t>(idx + 1));
+  if (write_color) {
+    nextion_display->set_component_font_color(stile, color);
+  }
+  if (write_icon) {
+    nextion_display->set_component_text(stile, icon);
+  }
   ESP_LOGI(TAG, "%s mirror color=%" PRIu16 " icon='%s'", target, color, icon);
 }
 #endif  // NSPANEL_EASY_HOME_BUTTON_LABELS

@@ -262,6 +262,11 @@ script:
                 disp1->send_command_printf("home.icon%c%c.pco=%i", tile_id[6], tile_id[7], icon_color);
               }
               disp1->send_command_printf("home.icon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
+              // Dark screensaver tile copy follows the same icon and colour
+              if (icon_color >= 0) {
+                disp1->send_command_printf("screensaver.sicon%c%c.pco=%i", tile_id[6], tile_id[7], icon_color);
+              }
+              disp1->send_command_printf("screensaver.sicon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
             }
           }
           if (icon_color < 0) return;
@@ -305,6 +310,7 @@ script:
             // the stock icon row is hidden by the HMI home load event.
             for (uint8_t i = 1; i <= 6; ++i) {
               disp1->send_command_printf("home.icon%02d.font=%i", i, id(home_custom_buttons_font_id));
+              disp1->send_command_printf("screensaver.sicon%02d.font=%i", i, id(home_custom_buttons_font_id));
             }
           }  // if (home_button_labels)
 

@@ -29,6 +29,77 @@ on screensaver.load:
     sys0=6  // id of chip_relay1 on this page
     call chips_copy_home
   }
+  // Dark neutral screensaver tiles: display-only copies of the home
+  // custom buttons (icon, state colour, label), so the controls are
+  // obvious while sleeping. Hidden unless the theme and the labeled
+  // home buttons are both on; each tile follows its vis_home bit.
+  sys0=vis_home/128
+  sys2=sys0%2
+  sys0=sys0/2
+  if(dark_neutral==0||home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis slabel01,sys2
+  vis sicon01,sys2
+  sicon01.pco=home.button01.pco
+  sicon01.txt=home.button01.txt
+  sicon01.font=home.button01.font
+  sys2=sys0%2
+  sys0=sys0/2
+  if(dark_neutral==0||home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis slabel02,sys2
+  vis sicon02,sys2
+  sicon02.pco=home.button02.pco
+  sicon02.txt=home.button02.txt
+  sicon02.font=home.button02.font
+  sys2=sys0%2
+  sys0=sys0/2
+  if(dark_neutral==0||home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis slabel03,sys2
+  vis sicon03,sys2
+  sicon03.pco=home.button03.pco
+  sicon03.txt=home.button03.txt
+  sicon03.font=home.button03.font
+  sys2=sys0%2
+  sys0=sys0/2
+  if(dark_neutral==0||home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis slabel04,sys2
+  vis sicon04,sys2
+  sicon04.pco=home.button04.pco
+  sicon04.txt=home.button04.txt
+  sicon04.font=home.button04.font
+  sys2=sys0%2
+  sys0=sys0/2
+  if(dark_neutral==0||home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis slabel05,sys2
+  vis sicon05,sys2
+  sicon05.pco=home.button05.pco
+  sicon05.txt=home.button05.txt
+  sicon05.font=home.button05.font
+  sys2=sys0%2
+  sys0=sys0/2
+  if(dark_neutral==0||home_btn_lbl==0)
+  {
+    sys2=0
+  }
+  vis slabel06,sys2
+  vis sicon06,sys2
+  sicon06.pco=home.button06.pco
+  sicon06.txt=home.button06.txt
+  sicon06.font=home.button06.font
   sendme
 
 on screensaver.up:
@@ -201,3 +272,47 @@ on boot_wait.timer:
       page boot
     }
   }
+
+// Screensaver tiles are display only: a tap wakes, it never toggles
+
+
+on slabel01.up:
+  page wakeup_page_id
+
+on sicon01.up:
+  page wakeup_page_id
+
+
+on slabel02.up:
+  page wakeup_page_id
+
+on sicon02.up:
+  page wakeup_page_id
+
+
+on slabel03.up:
+  page wakeup_page_id
+
+on sicon03.up:
+  page wakeup_page_id
+
+
+on slabel04.up:
+  page wakeup_page_id
+
+on sicon04.up:
+  page wakeup_page_id
+
+
+on slabel05.up:
+  page wakeup_page_id
+
+on sicon05.up:
+  page wakeup_page_id
+
+
+on slabel06.up:
+  page wakeup_page_id
+
+on sicon06.up:
+  page wakeup_page_id
