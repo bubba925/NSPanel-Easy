@@ -1010,6 +1010,14 @@ substitutions:
 
 Limitations: US portrait only; the seventh custom button and the QR code, entities and fourth home value shortcuts are hidden in this mode because the grid covers their area. Long titles are clipped to the tile width.
 
+Hardware test checklist after changing this feature (or the dark neutral theme):
+
+1. Tap each tile off and on; the icon color changes immediately in both directions.
+2. Toggle each entity from Home Assistant; the tile icon color follows.
+3. Use the physical buttons and the touchable labels; tile colors and bars follow.
+4. Let the panel sleep and wake it; colors are still correct on the home page.
+5. Reboot the panel; after the Blueprint reconnects, colors match the entity states.
+
 ### Disable home page swiping
 
 Panels that use no other pages can turn off swipe navigation on the home page, so a swipe there does nothing instead of looking for a button page. Button taps, hardware button labels and the screensaver wake-up tap are unaffected.

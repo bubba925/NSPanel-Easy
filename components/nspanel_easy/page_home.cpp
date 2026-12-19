@@ -250,7 +250,11 @@ static void home_button_target(uint8_t idx, char *out, size_t size) {
 
 #if NSPANEL_EASY_HOME_BUTTON_LABELS
 /// @brief Whether the labeled tile grid replaces the stock icon row (portrait only).
-static bool home_button_tiles_active(uint8_t idx) { return idx < 6 && display_portrait; }
+// The build flag already means the portrait tile grid; gating the mirror on
+// display_portrait as well only adds a boot-order dependency (the flag is
+// set by the display-model select) that can silently freeze tile icons at
+// their page-load colours while the stock buttons update underneath.
+static bool home_button_tiles_active(uint8_t idx) { return idx < 6; }
 
 /// @brief Mirror a custom button icon and colour onto its labeled tile icon.
 static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t color, bool write_icon, bool write_color) {
@@ -259,11 +263,14 @@ static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t colo
   }
   char target[12];  // "home.iconNN" + null terminator
   snprintf(target, sizeof(target), "home.icon%02" PRIu8, static_cast<uint8_t>(idx + 1));
-  if (write_icon) {
-    nextion_display->set_component_text(target, icon);
-  }
+  // Colour before text: writing txt redraws the glyph, and a pco change on
+  // its own does not reliably repaint a solid-background (sta=1) text
+  // component, so txt-then-pco can leave the old colour on screen.
   if (write_color) {
     nextion_display->set_component_font_color(target, color);
+  }
+  if (write_icon) {
+    nextion_display->set_component_text(target, icon);
   }
 }
 #endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
@@ -311,6 +318,9 @@ static void home_button_visibility(const char *component, bool visible) {
 static void home_button_render(const SubBinding &binding, const SubRuntime &rt, const char *state, uint8_t idx) {
   HomeButtonState &button = home_button_states[idx];
   button.bound = true;  // Blocks blueprint pushes for this slot
+  ESP_LOGI(TAG, "%s render: state='%s' last=%d appearance=%s color_on=%" PRIu16 " color_off=%" PRIu16,
+           binding.component, state, static_cast<int>(rt.last_state), YESNO(rt.has_appearance), rt.color_on,
+           rt.color_off);
 
   // A stale state cannot be trusted, and a tap could not reach Home Assistant
   // anyway. The binding is rendered again once the values are fresh.
@@ -412,8 +422,8 @@ static void home_button_render(const SubBinding &binding, const SubRuntime &rt, 
   // write would leave the stale colour on screen until the next state change.
   char target[14];  // "home.buttonNN" + null terminator
   home_button_target(idx, target, sizeof(target));
-  nextion_display->set_component_text(target, button.icon);
   nextion_display->set_component_font_color(target, color);
+  nextion_display->set_component_text(target, button.icon);
 #if NSPANEL_EASY_HOME_BUTTON_LABELS
   // Always mirror, not only on change: a display restart or TFT upload
   // clears the tile icon components while the shadows above still match,
@@ -922,8 +932,8 @@ void home_button_repaint() {
       continue;  // Unbound slots stay with whatever the blueprint drew
     }
     home_button_target(idx, target, sizeof(target));
-    nextion_display->set_component_text(target, button.icon);
     nextion_display->set_component_font_color(target, button.color);
+    nextion_display->set_component_text(target, button.icon);
 #if NSPANEL_EASY_HOME_BUTTON_LABELS
     home_button_tile_mirror(idx, button.icon, button.color, true, true);
 #endif  // NSPANEL_EASY_HOME_BUTTON_LABELS

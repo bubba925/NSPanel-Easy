@@ -256,10 +256,12 @@ script:
             if (strcmp(tile_component.page, "home") == 0 and tile_id.size() == 8 and
                 tile_id.compare(0, 6, "button") == 0 and tile_id[6] == '0' and tile_id[7] >= '1' and
                 tile_id[7] <= '6') {
-              disp1->send_command_printf("home.icon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
+              // Colour before text, as in page_home.cpp: txt redraws the
+              // glyph, a lone pco change may not repaint sta=1 text.
               if (icon_color >= 0) {
                 disp1->send_command_printf("home.icon%c%c.pco=%i", tile_id[6], tile_id[7], icon_color);
               }
+              disp1->send_command_printf("home.icon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
             }
           }
           if (icon_color < 0) return;
