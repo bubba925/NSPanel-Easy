@@ -127,7 +127,15 @@ on screensaver.load:
     sdate.pco=home.date.pco
     sdate.txt=home.date.txt
     vis sweather,1
+    // Muted weather variant for the dark screensaver: pictures 137-151
+    // are desaturated, darkened copies of the dark weather pics 1-15,
+    // so the sun does not stand out at sleep brightness. Home keeps
+    // the original picture.
     sweather.pic=home.weather.pic
+    if(sweather.pic>=1&&sweather.pic<=15)
+    {
+      sweather.pic+=136
+    }
     vis sindr_icon,1
     sindr_icon.pco=home.indr_temp_icon.pco
     sindr_icon.txt=home.indr_temp_icon.txt

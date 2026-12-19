@@ -31,6 +31,7 @@ esphome:
     - -D NSPANEL_EASY_PAGE_HOME
     - -D NSPANEL_EASY_HOME_PAGE_SIMPLE=${1 if home_page_simple else 0}
     - -D NSPANEL_EASY_HOME_BUTTON_LABELS=${_home_button_labels}
+    - -D NSPANEL_EASY_DARK_NEUTRAL_THEME=${_dark_neutral_theme}
     - -D NSPANEL_EASY_USE_WEATHER
 
 globals:

@@ -475,7 +475,15 @@ void home_weather_resolve() {
   ESP_LOGD(TAG, "Update weather pic: %" PRIu16 " (condition %" PRIu8 ", sun up: %s, stale: %s)", pic,
            weather_condition_index, YESNO(sun_info.is_up), YESNO(api_stale));
   nextion_display->set_component_pic(hmi::home::WEATHER.name, static_cast<uint8_t>(pic));
-  nextion_display->set_component_pic("screensaver.sweather", static_cast<uint8_t>(pic));
+#if NSPANEL_EASY_DARK_NEUTRAL_THEME
+  // Dark screensaver uses muted weather variants: pictures 137-151 are
+  // desaturated, darkened copies of the dark weather pics 1-15, so the
+  // sun does not stand out at sleep brightness. Home keeps the original.
+  const uint16_t screensaver_pic = (pic >= 1 && pic <= 15) ? static_cast<uint16_t>(pic + 136) : pic;
+#else
+  const uint16_t screensaver_pic = pic;
+#endif  // NSPANEL_EASY_DARK_NEUTRAL_THEME
+  nextion_display->set_component_pic("screensaver.sweather", static_cast<uint8_t>(screensaver_pic));
 }
 
 /**
