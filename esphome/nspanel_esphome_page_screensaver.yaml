@@ -100,7 +100,7 @@ script:
           if (page != "mem") return;
           if (component == "screensaver_display_time") {
             // Dark neutral theme: the screensaver always shows the time (and temperature below)
-            const bool temp_display_time = (val > 0) or ${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0};
+            const bool temp_display_time = (val > 0) or ${_dark_neutral_theme};
             if (id(screensaver_display_time) != temp_display_time) {
               id(screensaver_display_time) = temp_display_time;
               if (id(screensaver_display_time)) refresh_datetime->execute();
@@ -233,7 +233,7 @@ script:
     mode: single
     then:
       - lambda: |-
-          if (!${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0}) return;
+          if (!${_dark_neutral_theme}) return;
           if (current_page_id != get_page_id("screensaver")) return;
           if (system_flags.tft_upload_active) return;
           if (isnan(temp_nspanel->state)) return;

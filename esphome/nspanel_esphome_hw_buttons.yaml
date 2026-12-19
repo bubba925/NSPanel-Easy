@@ -322,7 +322,7 @@ script:
             }  // if (has_page_names and pages_mask == 0)
             // Dark neutral theme: the dim screensaver keeps the bars, so guests can tell
             // what the physical buttons do while the panel sleeps (see docs/customization.md)
-            if (${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0}) pages_mask |= (1ULL << get_page_id("screensaver"));
+            if (${_dark_neutral_theme}) pages_mask |= (1ULL << get_page_id("screensaver"));
             // The bars on the current page must follow the new selection without waiting for a page load
             const bool was_shown = current_page_id < PAGE_COUNT and
                                    (id(buttons_bars_pages) & (1ULL << current_page_id)) != 0;
@@ -396,7 +396,7 @@ script:
             }  // if (has_page_names and pages_mask == 0)
             // Dark neutral theme: the dim screensaver keeps the labels (display only there,
             // the first tap only wakes), so guests can tell what the physical buttons do
-            if (${1 if (dark_neutral_theme | string | lower) in ['true', 'yes', '1'] else 0}) pages_mask |= (1ULL << get_page_id("screensaver"));
+            if (${_dark_neutral_theme}) pages_mask |= (1ULL << get_page_id("screensaver"));
             if (id(buttons_labels_pages) == pages_mask) return;
             // Labels already drawn on the current page must be cleared if it's no longer selected
             const bool was_shown = current_page_id < PAGE_COUNT and
