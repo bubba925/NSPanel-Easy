@@ -272,6 +272,10 @@ static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t colo
   if (write_icon) {
     nextion_display->set_component_text(target, icon);
   }
+  // Force a repaint: pco/txt writes to a sta=1 text component do not always
+  // redraw on this display, leaving the page-load colour on screen.
+  nextion_display->send_command_printf("ref %s", target);
+  ESP_LOGI(TAG, "%s mirror color=%" PRIu16 " icon='%s'", target, color, icon);
 }
 #endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
 

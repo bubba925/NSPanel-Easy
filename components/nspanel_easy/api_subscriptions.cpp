@@ -856,9 +856,14 @@ static uint16_t sub_subscribe_kind(SubKind kind, uint16_t *next) {
             size_t size = 0;
             char *field = sub_kind_field(rt, kind, size);
             if (strncmp(field, value.c_str(), size) == 0) {
+              ESP_LOGI(TAG, "sub %s.%s %s unchanged '%s'", sub_bindings[cur].page, sub_bindings[cur].component,
+                       sub_bindings[cur].entity, value.c_str());
               continue;  // Unchanged; nothing to recompute
             }  // if (unchanged)
             changed = true;
+            ESP_LOGI(TAG, "sub %s.%s %s '%s' -> '%s' renderer=%s", sub_bindings[cur].page,
+                     sub_bindings[cur].component, sub_bindings[cur].entity, field, value.c_str(),
+                     sub_renderers[cur] != nullptr ? "yes" : "NULL");
             sub_copy(field, size, value.c_str());
             sub_apply(cur);
           }  // for each binding sharing the subscription
