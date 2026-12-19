@@ -273,12 +273,18 @@ static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t colo
     nextion_display->set_component_text(target, icon);
   }
   // Force a repaint: pco/txt writes to a sta=1 text component do not always
-  // redraw on this display, leaving the page-load colour on screen.
-  nextion_display->send_command_printf("ref %s", target);
+  // redraw on this display, leaving the page-load colour on screen. ref only
+  // accepts components on the showing page, unscoped; a scoped ref is
+  // rejected with an invalid-component warning and repaints nothing.
+  if (is_home_page()) {
+    nextion_display->send_command_printf("ref icon%02" PRIu8, static_cast<uint8_t>(idx + 1));
+  }
   // The dark screensaver shows display-only copies of the tiles (hidden
   // unless the theme and labeled buttons are on), so a state change while
   // sleeping recolours the sleeping icon too. The components are global,
-  // so the scoped writes land whether or not the screensaver is showing.
+  // so the scoped writes land whether or not the screensaver is showing,
+  // but the sta=1 glyph only repaints on ref while that page is showing:
+  // without it the sleeping icon kept its entry colour (Ryan, Dec 19).
   char stile[18];  // "screensaver.siconNN" + null terminator
   snprintf(stile, sizeof(stile), "screensaver.sicon%02" PRIu8, static_cast<uint8_t>(idx + 1));
   if (write_color) {
@@ -287,7 +293,10 @@ static void home_button_tile_mirror(uint8_t idx, const char *icon, uint16_t colo
   if (write_icon) {
     nextion_display->set_component_text(stile, icon);
   }
-  ESP_LOGI(TAG, "%s mirror color=%" PRIu16 " icon='%s'", target, color, icon);
+  if (current_page_id == get_page_id("screensaver")) {
+    nextion_display->send_command_printf("ref sicon%02" PRIu8, static_cast<uint8_t>(idx + 1));
+  }
+  ESP_LOGI(TAG, "%s mirror color=%" PRIu16 " icon='%s' page=%" PRIu8, target, color, icon, current_page_id);
 }
 #endif  // NSPANEL_EASY_HOME_BUTTON_LABELS
 

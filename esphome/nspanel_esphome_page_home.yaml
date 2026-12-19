@@ -263,11 +263,19 @@ script:
                 disp1->send_command_printf("home.icon%c%c.pco=%i", tile_id[6], tile_id[7], icon_color);
               }
               disp1->send_command_printf("home.icon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
-              // Dark screensaver tile copy follows the same icon and colour
+              if (is_home_page()) {
+                disp1->send_command_printf("ref icon%c%c", tile_id[6], tile_id[7]);
+              }
+              // Dark screensaver tile copy follows the same icon and colour.
+              // sta=1 glyphs only repaint on ref while their page is showing,
+              // and ref takes unscoped names on the showing page only.
               if (icon_color >= 0) {
                 disp1->send_command_printf("screensaver.sicon%c%c.pco=%i", tile_id[6], tile_id[7], icon_color);
               }
               disp1->send_command_printf("screensaver.sicon%c%c.txt=\"%s\"", tile_id[6], tile_id[7], icon.c_str());
+              if (current_page_id == get_page_id("screensaver")) {
+                disp1->send_command_printf("ref sicon%c%c", tile_id[6], tile_id[7]);
+              }
             }
           }
           if (icon_color < 0) return;
