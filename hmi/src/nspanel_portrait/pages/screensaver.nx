@@ -29,6 +29,17 @@ on screensaver.load:
     sys0=6  // id of chip_relay1 on this page
     call chips_copy_home
   }
+  // Live tile colours while sleeping are copied display-side by the
+  // tile_refresh timer (see its handler): serial scoped pco writes plus
+  // ref did not repaint the sleeping glyphs on Ryan's panel (Dec 19),
+  // while an in-display assignment redraws, as the entry copy proves.
+  if(dark_neutral==1&&home_btn_lbl==1)
+  {
+    tile_refresh.en=1
+  }else
+  {
+    tile_refresh.en=0
+  }
   // Dark neutral screensaver tiles: display-only copies of the home
   // custom buttons (icon, state colour, label), so the controls are
   // obvious while sleeping. Hidden unless the theme and the labeled
@@ -406,3 +417,35 @@ on svalue01.up:
 
 on soutdoor_temp.up:
   page wakeup_page_id
+
+on tile_refresh.timer:
+  if(sicon01.pco!=home.icon01.pco)
+  {
+    sicon01.pco=home.icon01.pco
+    sicon01.txt=home.icon01.txt
+  }
+  if(sicon02.pco!=home.icon02.pco)
+  {
+    sicon02.pco=home.icon02.pco
+    sicon02.txt=home.icon02.txt
+  }
+  if(sicon03.pco!=home.icon03.pco)
+  {
+    sicon03.pco=home.icon03.pco
+    sicon03.txt=home.icon03.txt
+  }
+  if(sicon04.pco!=home.icon04.pco)
+  {
+    sicon04.pco=home.icon04.pco
+    sicon04.txt=home.icon04.txt
+  }
+  if(sicon05.pco!=home.icon05.pco)
+  {
+    sicon05.pco=home.icon05.pco
+    sicon05.txt=home.icon05.txt
+  }
+  if(sicon06.pco!=home.icon06.pco)
+  {
+    sicon06.pco=home.icon06.pco
+    sicon06.txt=home.icon06.txt
+  }

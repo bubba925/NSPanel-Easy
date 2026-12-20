@@ -23,6 +23,12 @@ tim = 50
 en = 0
 
 [[component]]
+name = "tile_refresh"
+type = "timer"
+tim = 1000
+en = 0
+
+[[component]]
 name = "text"
 type = "text"
 x = 0
